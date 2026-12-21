@@ -1,1 +1,8 @@
+node_modules
+.next
 .vercel
+.env*
+AGENTS.md
+CLAUDE.md
+.claude/
+tsconfig.tsbuildinfo

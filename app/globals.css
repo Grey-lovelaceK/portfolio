@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Mundo visual: expediente técnico.
+
+   Tinta cálida en vez de negro neutro y crema en vez de blanco puro: un
+   portafolio se lee de noche y en una oficina, y el par #0C0B0A / #E9E4DA
+   sostiene un contraste alto sin el zumbido del blanco puro sobre negro
+   absoluto.
+
+   Un solo acento, cinabrio. Marca lo que está vivo —un dato leído ahora, un
+   enlace que lleva a algo que corre— y nada más. Un acento que aparece en
+   todas partes deja de señalar.
+--------------------------------------------------------------------------- */
+
+@theme {
+  --color-ink-950: #0c0b0a;
+  --color-ink-900: #131211;
+  --color-ink-850: #1a1817;
+  --color-ink-800: #24211f;
+  --color-ink-700: #35312e;
+
+  --color-cream-50: #e9e4da;
+  --color-cream-200: #c4bdb1;
+  --color-cream-400: #938b7e;
+  --color-cream-600: #8a8276;
+
+  --color-signal: #e8552f;
+
+  --font-display: var(--font-instrument), Georgia, serif;
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-ink-950);
+    /* Los numerales de los datos vivos tienen que dejar de bailar cuando
+       cambian: sin esto cada dígito mide distinto y la cifra se mueve. */
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Las superficies que no dibujé también son del diseño. */
+  ::selection {
+    background: color-mix(in oklab, var(--color-signal) 32%, transparent);
+    color: var(--color-cream-50);
+  }
+
+  * {
+    caret-color: var(--color-signal);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-ink-950);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-ink-800);
+    border: 3px solid var(--color-ink-950);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-ink-700);
+  }
+
+  html {
+    scrollbar-color: var(--color-ink-800) var(--color-ink-950);
+  }
+
+  a {
+    text-underline-offset: 0.25em;
+    text-decoration-thickness: 1px;
+  }
+}
+
+@layer utilities {
+  /* El único momento autorizado: la página entra una vez, escalonada, desde
+     un estado ya legible. Nada reaparece al hacer scroll. */
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+      filter: blur(5px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: blur(0);
+    }
+  }
+
+  .rise {
+    animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* Filete tipográfico: una regla de 1px que se desvanece, en vez de la caja
+     que convierte cada bloque en una tarjeta. */
+  .rule {
+    background-image: linear-gradient(
+      to right,
+      var(--color-ink-800),
+      color-mix(in oklab, var(--color-ink-800) 8%, transparent)
+    );
+    height: 1px;
+  }
+}
