@@ -148,6 +148,21 @@ export default async function Home() {
                       })()
                     : null}
 
+                  {c.imagen ? (
+                    <a href={c.demo} className="group mt-10 block" rel="noreferrer noopener">
+                      <div className="overflow-hidden rounded-sm border border-ink-800 transition-colors duration-300 group-hover:border-cream-600">
+                        <Image
+                          src={c.imagen}
+                          alt={`${c.name} funcionando`}
+                          width={1440}
+                          height={900}
+                          sizes="(min-width: 1024px) 60vw, 92vw"
+                          className="h-auto w-full"
+                        />
+                      </div>
+                    </a>
+                  ) : null}
+
                   <div className="mt-12">
                     <h3 className="rotulo-suave text-xl text-cream-50">Decisiones</h3>
                     <ol className="mt-5 space-y-7">
@@ -246,10 +261,24 @@ export default async function Home() {
 
         <ul className="mt-10">
           {PROJECTS.map((p) => (
-            <li key={p.name} className="border-t border-ink-850 py-8 first:border-t-0 first:pt-0">
-              <div className="grid gap-x-12 gap-y-3 lg:grid-cols-[1fr_2.1fr]">
+            <li key={p.name} className="border-t border-ink-850 py-10 first:border-t-0 first:pt-0">
+              <div className="grid gap-x-12 gap-y-5 lg:grid-cols-[1fr_2.1fr]">
                 <div>
-                  <h3 className="text-pretty font-medium leading-snug text-cream-50">{p.name}</h3>
+                  {p.image ? (
+                    <div className="mb-4 overflow-hidden rounded-sm border border-ink-800">
+                      <Image
+                        src={p.image}
+                        alt={`${p.name} en pantalla`}
+                        width={1440}
+                        height={900}
+                        sizes="(min-width: 1024px) 30vw, 92vw"
+                        className="h-auto w-full"
+                      />
+                    </div>
+                  ) : null}
+                  <h3 className="rotulo-suave text-pretty text-lg leading-snug text-cream-50">
+                    {p.name}
+                  </h3>
                   <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] text-cream-600">
                     {p.stack.map((s) => (
                       <li key={s}>{s}</li>

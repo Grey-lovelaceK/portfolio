@@ -9,6 +9,8 @@ export interface CaseStudy {
   /** Lo que se midió contra el sistema corriendo, no lo que se supone. */
   measured: string[]
   stack: string[]
+  /** Captura del sistema corriendo, tomada del sitio vivo. */
+  imagen?: string
   demo: string
   repo: string
   /** De dónde salen las cifras que se muestran en vivo. */
@@ -42,6 +44,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Dos fallas reales corregidas en producción, ambas en el historial del repo: un worker que perdía el registro de entregas por depender de una invocación que moría, y un 42P08 de Postgres por usar el mismo parámetro como enum y como texto.',
     ],
     stack: ['Next.js', 'TypeScript', 'Postgres (Neon)', 'HMAC', 'Vercel'],
+    imagen: '/capturas/relay.png',
     demo: 'https://relay-steel-six-91.vercel.app',
     repo: 'https://github.com/Grey-lovelaceK/relay',
     statsEndpoint: 'https://relay-steel-six-91.vercel.app/api/stats',
@@ -72,6 +75,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Una suite de evaluación puede fallar por estar mal escrita: dos casos exigían una herramienta concreta y castigaban a un agente que resolvía la pregunta en una llamada en vez de dos. Suites actuales: 6/6.',
     ],
     stack: ['Next.js', 'TypeScript', 'Postgres (Neon)', 'Tool calling', 'Vercel'],
+    imagen: '/capturas/agent-console.png',
     demo: 'https://agent-console-rouge.vercel.app',
     repo: 'https://github.com/Grey-lovelaceK/agent-console',
   },
@@ -94,7 +98,7 @@ export const PROJECTS: SmallProject[] = [
     stack: ['JavaScript', 'Vercel Functions', 'Postgres (Neon)', 'Google Places', 'PageSpeed'],
     demo: 'https://faro-landing-alpha.vercel.app',
     repo: 'https://github.com/Grey-lovelaceK/faro-landing',
-    image: '/assets/faro-landing.jpg',
+    image: '/capturas/faro.png',
   },
   {
     name: 'grey.stock — Rotación de inventario',
@@ -109,7 +113,7 @@ export const PROJECTS: SmallProject[] = [
       'Matrículas, asistencia, evaluaciones ponderadas y notas finales, a pedido del jefe de carrera como apoyo externo a una fundación educativa. Modelo relacional completo: tablas normalizadas con restricciones, roles y permisos por perfil, y reportes en PDF.',
     stack: ['PHP', 'MySQL', 'Bootstrap'],
     demo: 'https://casa-azul.cl',
-    image: '/assets/casa-azul.jpg',
+    image: '/capturas/casa-azul.png',
   },
   {
     name: 'Control de asistencia — Django REST + React',
@@ -118,7 +122,7 @@ export const PROJECTS: SmallProject[] = [
     stack: ['Django REST', 'React', 'PostgreSQL'],
     demo: 'https://front-asistencia.vercel.app',
     repo: 'https://github.com/Grey-lovelaceK/asitencia_rest_api',
-    image: '/assets/asistencia-front.jpg',
+    image: '/capturas/asistencia.png',
   },
 ]
 
