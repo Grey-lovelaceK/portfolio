@@ -1,6 +1,8 @@
 import { CASE_STUDIES, PROJECTS, STACK } from '@/lib/projects'
 import { LiveReading, readRelay, readAgentConsole, combine } from '@/components/live-reading'
 import { ArrowUpRight } from '@/components/icons'
+import { TechLogo } from '@/components/tech-logos'
+import { DIAGRAMAS } from '@/components/diagrams'
 
 // Las cifras en vivo se revalidan cada 5 minutos: frescas, sin golpear las
 // APIs de los proyectos en cada visita.
@@ -28,7 +30,7 @@ export default async function Home() {
       {/* ======================================================== apertura */}
       <header className="pt-24 sm:pt-36">
         <p
-          className="rise max-w-[22ch] font-display text-[clamp(2.75rem,8vw,5.5rem)] leading-[0.92] tracking-[-0.03em] text-cream-50"
+          className="rise rotulo max-w-[16ch] text-[clamp(3.25rem,11vw,7.5rem)] text-cream-50"
           style={{ animationDelay: '60ms' }}
         >
           Dos sistemas míos
@@ -39,7 +41,7 @@ export default async function Home() {
         </p>
 
         <p
-          className="rise mt-9 max-w-[62ch] text-pretty text-lg leading-relaxed text-cream-200"
+          className="rise mt-10 max-w-[52ch] text-pretty text-[clamp(1.15rem,2.1vw,1.4rem)] leading-[1.6] text-cream-200"
           style={{ animationDelay: '200ms' }}
         >
           Las cifras de abajo no son capturas. Se leen de la API de cada uno cada vez que alguien
@@ -66,7 +68,7 @@ export default async function Home() {
           style={{ animationDelay: '440ms' }}
         >
           <div>
-            <h1 className="font-display text-3xl leading-none tracking-tight text-cream-50">
+            <h1 className="rotulo-suave text-[clamp(1.75rem,3vw,2.25rem)] text-cream-50">
               Cristian Florez Revilla
             </h1>
             <p className="mt-2 text-cream-400">
@@ -107,7 +109,7 @@ export default async function Home() {
 
               <div className="grid gap-x-12 gap-y-6 pt-8 lg:grid-cols-[1fr_2.1fr]">
                 <div className="lg:sticky lg:top-12 lg:self-start">
-                  <h2 className="font-display text-[clamp(2rem,4.5vw,3rem)] leading-[0.95] tracking-tight text-cream-50">
+                  <h2 className="rotulo text-[clamp(2.5rem,5.5vw,3.75rem)] text-cream-50">
                     {c.name}
                   </h2>
                   <p className="mt-3 text-pretty leading-relaxed text-cream-400">{c.tagline}</p>
@@ -137,8 +139,15 @@ export default async function Home() {
                     {c.problem}
                   </p>
 
+                  {DIAGRAMAS[c.slug]
+                    ? (() => {
+                        const Diagrama = DIAGRAMAS[c.slug]!
+                        return <Diagrama />
+                      })()
+                    : null}
+
                   <div className="mt-12">
-                    <h3 className="font-display text-xl text-cream-50">Decisiones</h3>
+                    <h3 className="rotulo-suave text-xl text-cream-50">Decisiones</h3>
                     <ol className="mt-5 space-y-7">
                       {c.decisions.map((d, i) => (
                         <li key={d.title} className="grid grid-cols-[2ch_1fr] gap-x-5">
@@ -157,7 +166,7 @@ export default async function Home() {
                   </div>
 
                   <div className="mt-12">
-                    <h3 className="font-display text-xl text-cream-50">Lo que se midió</h3>
+                    <h3 className="rotulo-suave text-xl text-cream-50">Lo que se midió</h3>
                     <ul className="mt-5 space-y-5">
                       {c.measured.map((m) => (
                         <li
@@ -182,7 +191,7 @@ export default async function Home() {
       {/* ================================================== otros proyectos */}
       <section className="mt-32 sm:mt-44">
         <div className="rule" />
-        <h2 className="pt-8 font-display text-[clamp(2rem,4.5vw,3rem)] leading-none tracking-tight text-cream-50">
+        <h2 className="rotulo pt-8 text-[clamp(2.5rem,5.5vw,3.75rem)] text-cream-50">
           Antes
         </h2>
 
@@ -216,19 +225,21 @@ export default async function Home() {
       {/* ============================================================ stack */}
       <section className="mt-32 sm:mt-44">
         <div className="rule" />
-        <h2 className="pt-8 font-display text-[clamp(2rem,4.5vw,3rem)] leading-none tracking-tight text-cream-50">
+        <h2 className="rotulo pt-8 text-[clamp(2.5rem,5.5vw,3.75rem)] text-cream-50">
           Con qué trabajo
         </h2>
-        <dl className="mt-10 space-y-6">
+        <dl className="mt-12 space-y-10">
           {STACK.map((g) => (
-            <div key={g.group} className="grid gap-x-12 gap-y-1.5 lg:grid-cols-[1fr_2.1fr]">
-              <dt className="font-mono text-xs leading-6 tracking-wide text-cream-600">
+            <div key={g.group} className="grid gap-x-12 gap-y-4 lg:grid-cols-[1fr_2.1fr]">
+              <dt className="font-mono text-xs leading-6 tracking-wide text-cream-600 lg:pt-1">
                 {g.group}
               </dt>
-              <dd className="flex flex-wrap gap-x-5 gap-y-1 text-cream-200">
-                {g.items.map((i) => (
-                  <span key={i}>{i}</span>
-                ))}
+              <dd>
+                <ul className="flex flex-wrap gap-x-4 gap-y-7">
+                  {g.items.map((i) => (
+                    <TechLogo key={i} nombre={i} />
+                  ))}
+                </ul>
               </dd>
             </div>
           ))}
@@ -238,7 +249,7 @@ export default async function Home() {
       {/* ========================================================= contacto */}
       <footer className="mt-28 sm:mt-36">
         <div className="rule" />
-        <p className="max-w-[20ch] pt-10 font-display text-[clamp(2rem,6vw,3.75rem)] leading-[0.98] tracking-[-0.025em] text-cream-50">
+        <p className="rotulo max-w-[15ch] pt-10 text-[clamp(2.75rem,7.5vw,5rem)] text-cream-50">
           Abierto a un rol full-stack.
         </p>
         <p className="mt-6 max-w-[58ch] text-pretty text-lg leading-relaxed text-cream-400">

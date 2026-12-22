@@ -1,20 +1,24 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google'
+import { Fraunces, Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
 const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] })
 
 /**
- * La voz de display. Un serif de contraste alto contra el mono de los datos
- * es lo que separa esta página de un panel de administración: el texto se
- * lee, las cifras se miden, y cada uno tiene su letra.
+ * La voz de display.
+ *
+ * Fraunces, variable, con sus dos ejes raros: `SOFT` redondea los remates y
+ * `WONK` deja que ciertas letras se tuerzan como lo hacían los tipos de plomo
+ * mal entintados. Esos ejes son la razón de elegirla: dan una letra impresa y
+ * con mano, no la grotesca neutra que lleva cualquier portafolio. Contra el
+ * grano y la tinta cálida la página se lee como papel, que es el mundo que ya
+ * estaba declarado y que ninguna sans iba a sostener.
  */
-const instrument = Instrument_Serif({
-  variable: '--font-instrument',
+const fraunces = Fraunces({
+  variable: '--font-fraunces',
   subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
+  axes: ['SOFT', 'WONK', 'opsz'],
 })
 
 const DESCRIPTION =
@@ -41,7 +45,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} ${instrument.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-ink-950 font-sans text-cream-200">
         {children}
