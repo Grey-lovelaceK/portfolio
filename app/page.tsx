@@ -5,6 +5,7 @@ import { TechLogo } from '@/components/tech-logos'
 import { DIAGRAMAS } from '@/components/diagrams'
 import { SITIOS, TOTAL_PRODUCTOS } from '@/lib/sites'
 import Image from 'next/image'
+import Link from 'next/link'
 
 // Las cifras en vivo se revalidan cada 5 minutos: frescas, sin golpear las
 // APIs de los proyectos en cada visita.
@@ -352,9 +353,9 @@ export default async function Home() {
             Seis tiendas en producción de un grupo de retail y distribución. No son maquetas: las
             imágenes se toman del sitio vivo y el catálogo de cada una está contado.{' '}
             <span className="text-ink-500">
-              Los paneles internos con los que trabajo todos los días —pedidos, ventas, clientes—
-              no están acá, y no por estética: tienen datos de personas y de negocio que no me
-              corresponde publicar.
+              Lo que no está acá es la trastienda: los paneles con los que trabajo todos los días
+              tienen pedidos, clientes y montos que no me corresponde publicar. Esos los volví a
+              escribir con datos inventados, más abajo.
             </span>
           </p>
 
@@ -393,6 +394,71 @@ export default async function Home() {
               </li>
             ))}
           </ul>
+        </section>
+
+        {/* ================================================ análisis y gestión
+            La contracara de las vitrinas: la parte del trabajo que vive detrás
+            del mostrador y que por definición no se puede enseñar. En vez de
+            describirla, acá está escrita de nuevo con un negocio inventado. */}
+        <section className={`${CAJA} mt-28 sm:mt-36`}>
+          <h2 className="rotulo text-[clamp(2.25rem,5vw,3.5rem)]">Análisis y gestión</h2>
+          <p className="mt-6 max-w-[64ch] text-pretty text-lg leading-relaxed text-ink-700">
+            La mitad del trabajo no se ve desde la calle: decidir qué reponer antes del quiebre,
+            saber qué deja margen y qué lo come, y que el mesón sepa cuál pedido lleva cuatro
+            horas trabado. Esos paneles no los puedo mostrar, así que{' '}
+            <span className="text-ink-900">los volví a escribir desde cero</span>, con un catálogo
+            y una operación inventados. Entran y se usan.
+          </p>
+
+          <ul className="mt-12 grid gap-10 sm:grid-cols-2">
+            {[
+              {
+                href: '/demo/analitica',
+                imagen: '/capturas/demo-analitica.jpg',
+                nombre: 'Analítica comercial',
+                que: 'Venta del mes contra el anterior, el día a día, el peso de cada canal, qué rota y qué se va a quebrar.',
+                detalle:
+                  'Serie de 30 días en SVG sin librería de gráficos, cobertura de inventario en días de stock y margen por producto con su umbral.',
+              },
+              {
+                href: '/demo/gestion',
+                imagen: '/capturas/demo-gestion.jpg',
+                nombre: 'Operación del mesón',
+                que: 'La cola de pedidos ordenada por tiempo de espera, con lo que se trabó arriba de todo.',
+                detalle:
+                  'Estados con la tinta del sistema, alertas que traen la acción y no solo el diagnóstico, y la mediana en cola en vez del promedio.',
+              },
+            ].map((p) => (
+              <li key={p.href}>
+                <Link href={p.href} className="group block">
+                  {/* El panel es oscuro y el papel es claro: el borde en tinta
+                      lo sostiene en vez de dejarlo flotando sobre el hueso. */}
+                  <div className="overflow-hidden rounded-lg border border-ink-800 bg-ink-900 transition-colors duration-300 group-hover:border-azul">
+                    <Image
+                      src={p.imagen}
+                      alt={`Pantalla del panel de ${p.nombre.toLowerCase()}`}
+                      width={1442}
+                      height={840}
+                      sizes="(min-width: 640px) 42vw, 90vw"
+                      className="h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                    />
+                  </div>
+                  <h3 className="rotulo-suave mt-5 flex items-center gap-1.5 text-xl transition-colors group-hover:text-azul">
+                    {p.nombre}
+                    <ArrowUpRight className="h-3 w-3 transition-transform duration-200 group-hover:-translate-y-px group-hover:translate-x-px" />
+                  </h3>
+                  <p className="mt-3 text-pretty leading-relaxed text-ink-900">{p.que}</p>
+                  <p className="mt-2 text-pretty leading-relaxed text-ink-700">{p.detalle}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-10 max-w-[64ch] border-l border-ambar pl-4 text-pretty leading-relaxed text-ink-700">
+            <span className="text-ambar">Los datos de los dos son inventados</span> y cada panel lo
+            dice arriba, antes de la primera cifra. Lo que se puede juzgar ahí es cómo está armada
+            una pantalla de trabajo: qué se pone primero, qué se mide y qué decisión habilita.
+          </p>
         </section>
 
         {/* ==================================================== otros proyectos */}
