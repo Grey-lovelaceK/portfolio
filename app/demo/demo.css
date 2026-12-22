@@ -1,0 +1,194 @@
+/**
+ * Los dos mundos de los paneles de demostración.
+ *
+ * Acá NO rige el papel del portafolio. Cada panel reproduce el sistema real
+ * que yo escribí y mantengo, hasta en los hex, porque el encargo era ver cómo
+ * son y no una versión de portafolio de cómo son. Lo único que no se
+ * reproduce es la marca: el nombre y el logo del negocio están cambiados por
+ * uno inventado, y los datos también.
+ *
+ * Son dos mundos opuestos a propósito, y la razón está en quién mira:
+ *
+ *   «faro» — el panel de inteligencia. Claro, blanco sobre gris muy pálido.
+ *   Lo abre alguien que viene a decidir algo puntual, lo lee y lo cierra; a
+ *   menudo con la pantalla compartida o proyectada, donde el oscuro se lava.
+ *
+ *   «meson» — la intranet de operación. Oscuro, azul profundo. Vive abierta
+ *   el día entero en el monitor del mostrador, a un metro de la cara de quien
+ *   prepara pedidos. Ahí el blanco a pantalla completa, ocho horas, cansa.
+ */
+
+/* ======================================================= faro (panel BI) */
+.faro {
+  --f-bg: #ffffff;
+  --f-bg-soft: #f6f7fb;
+  --f-bubble: #f1f3f8;
+  --f-ink: #0f172a;
+  --f-ink-2: #1e2a44;
+  --f-muted: #56607a;
+  --f-faint: #646b80;
+  --f-line: #e3e7ef;
+  --f-line-strong: #d3d9e6;
+  --f-accent: #3d5afe;
+  --f-accent-tint: #eef1ff;
+  --f-accent-line: #b9c4fb;
+  --f-good: #1f8f5f;
+  --f-good-tint: #e8f5ee;
+  --f-warn: #b8690a;
+  --f-warn-tint: #fdf3e4;
+  --f-fail: #c8372d;
+  --f-fail-tint: #fcebea;
+
+  background: var(--f-bg-soft);
+  color: var(--f-ink-2);
+  font-family: var(--font-geist), system-ui, sans-serif;
+}
+
+.faro .f-card {
+  background: var(--f-bg);
+  border: 1px solid var(--f-line);
+  border-radius: 0.875rem;
+}
+/* El rótulo en versalita con tracking abierto: a 0,72 rem sin eso, un
+   «VENTA NETA DEL MES» se apelmaza y deja de leerse como etiqueta. */
+.faro .f-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--f-muted);
+  font-variant-numeric: tabular-nums;
+}
+.faro .f-title,
+.faro .f-num {
+  font-family: var(--font-palanquin), var(--font-geist), sans-serif;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--f-ink);
+}
+.faro .f-num {
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.faro .f-title {
+  letter-spacing: -0.03em;
+}
+.faro .f-btn {
+  border: 1px solid var(--f-line-strong);
+  border-radius: 0.5rem;
+  color: var(--f-ink-2);
+  background: var(--f-bg);
+  padding: 0.3rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: border-color 0.12s, color 0.12s;
+}
+.faro .f-btn:hover {
+  border-color: var(--f-accent-line);
+  color: var(--f-accent);
+}
+.faro .f-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.75rem;
+  margin: 0 0.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--f-ink-2);
+  transition: background-color 0.12s, color 0.12s;
+}
+.faro .f-nav:hover {
+  background: var(--f-bubble);
+}
+.faro .f-nav[aria-current='page'] {
+  background: var(--f-accent-tint);
+  color: var(--f-accent);
+  font-weight: 600;
+}
+
+/* ================================================ mesón (intranet de ops) */
+.meson {
+  --papel: #0a0f1a;
+  --hoja: #0f1626;
+  --hoja-alta: #162036;
+  --regla-suave: #18223a;
+  --regla: #1f2b45;
+  --regla-fuerte: #2d3b5a;
+  --tinta-fantasma: #6a7894;
+  --tinta-tenue: #8b97b0;
+  --tinta-media: #aeb8cc;
+  --tinta-clara: #d3dae8;
+  --tinta: #eef2fa;
+  --ok: #4cb782;
+  --ok-vivo: #5fd197;
+  --atencion: #e5a93b;
+  --atencion-vivo: #f0bf5a;
+  --peligro: #eb5757;
+  --peligro-vivo: #f27a7a;
+  --info: #4ea7fc;
+  --acento: #2563eb;
+  --acento-texto: #7fb0ff;
+  --lateral: #0c1322;
+  --ok-suave: rgb(76 183 130 / 0.14);
+  --atencion-suave: rgb(229 169 59 / 0.14);
+  --peligro-suave: rgb(235 87 87 / 0.14);
+
+  background: var(--papel);
+  color: var(--tinta-clara);
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+}
+
+.meson .hoja {
+  background: var(--hoja);
+  border: 1px solid var(--regla);
+  border-radius: 12px;
+}
+.meson .rotulo-ops {
+  font-size: 0.68rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--tinta-fantasma);
+  font-weight: 500;
+}
+.meson .nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.42rem 0.8rem;
+  margin: 0 0.4rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  color: var(--tinta-media);
+  transition: background-color 0.12s, color 0.12s;
+}
+.meson .nav-item:hover {
+  background: var(--hoja-alta);
+  color: var(--tinta);
+}
+/* El azul de la barra es UBICACIÓN, no aviso: dice dónde estás parado. El
+   único color de alerta que entra acá es la pastilla ámbar de la derecha,
+   que dice «acá hay trabajo». Mezclarlos vuelve ruido a los dos. */
+.meson .nav-item[aria-current='page'] {
+  background: rgb(37 99 235 / 0.16);
+  color: var(--acento-texto);
+  font-weight: 500;
+}
+.meson .cuenta {
+  margin-left: auto;
+  min-width: 1.25rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--atencion-suave);
+  color: var(--atencion-vivo);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.meson .cifra-ops {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}

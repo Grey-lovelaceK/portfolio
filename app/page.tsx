@@ -405,9 +405,12 @@ export default async function Home() {
           <p className="mt-6 max-w-[64ch] text-pretty text-lg leading-relaxed text-ink-700">
             La mitad del trabajo no se ve desde la calle: decidir qué reponer antes del quiebre,
             saber qué deja margen y qué lo come, y que el mesón sepa cuál pedido lleva cuatro
-            horas trabado. Esos paneles no los puedo mostrar, así que{' '}
-            <span className="text-ink-900">los volví a escribir desde cero</span>, con un catálogo
-            y una operación inventados. Entran y se usan.
+            horas trabado. Los dos sistemas que hacen eso los escribí y los mantengo yo, pero sus
+            pantallas están llenas de pedidos, clientes y montos reales. Así que{' '}
+            <span className="text-ink-900">
+              reproduje la interfaz de cada uno sobre un negocio inventado
+            </span>
+            : misma estructura, mismo tema, mismos colores; otros datos.
           </p>
 
           <ul className="mt-12 grid gap-10 sm:grid-cols-2">
@@ -415,18 +418,18 @@ export default async function Home() {
               {
                 href: '/demo/analitica',
                 imagen: '/capturas/demo-analitica.jpg',
-                nombre: 'Analítica comercial',
+                nombre: 'Panel de inteligencia',
                 que: 'Venta del mes contra el anterior, el día a día, el peso de cada canal, qué rota y qué se va a quebrar.',
                 detalle:
-                  'Serie de 30 días en SVG sin librería de gráficos, cobertura de inventario en días de stock y margen por producto con su umbral.',
+                  'Laravel + Inertia + Vue en el original; acá la misma interfaz en Next. Tema claro, cifras en Palanquin Dark, serie de 30 días en SVG sin librería de gráficos.',
               },
               {
                 href: '/demo/gestion',
                 imagen: '/capturas/demo-gestion.jpg',
-                nombre: 'Operación del mesón',
+                nombre: 'Intranet del mesón',
                 que: 'La cola de pedidos ordenada por tiempo de espera, con lo que se trabó arriba de todo.',
                 detalle:
-                  'Estados con la tinta del sistema, alertas que traen la acción y no solo el diagnóstico, y la mediana en cola en vez del promedio.',
+                  'Vive abierta el día entero en el monitor del mostrador, y por eso es oscura. Menú agrupado por lo que vas a hacer, pastillas de pendientes y quién opera al pie.',
               },
             ].map((p) => (
               <li key={p.href}>
@@ -455,9 +458,10 @@ export default async function Home() {
           </ul>
 
           <p className="mt-10 max-w-[64ch] border-l border-ambar pl-4 text-pretty leading-relaxed text-ink-700">
-            <span className="text-ambar">Los datos de los dos son inventados</span> y cada panel lo
-            dice arriba, antes de la primera cifra. Lo que se puede juzgar ahí es cómo está armada
-            una pantalla de trabajo: qué se pone primero, qué se mide y qué decisión habilita.
+            <span className="text-ambar">El negocio y los datos son inventados</span>, y cada
+            panel lo dice en una franja fija antes de la primera cifra. Lo que sí es real es la
+            interfaz: cómo está armada una pantalla de trabajo, qué se pone primero, qué se mide y
+            qué decisión habilita. Cada panel cierra explicando por qué quedó así.
           </p>
         </section>
 

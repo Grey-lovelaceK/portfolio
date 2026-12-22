@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Bricolage_Grotesque, Geist, Geist_Mono } from 'next/font/google'
+import { Bricolage_Grotesque, Geist, Geist_Mono, Palanquin_Dark } from 'next/font/google'
 import './globals.css'
 
 const geist = Geist({ variable: '--font-geist', subsets: ['latin'] })
@@ -19,6 +19,19 @@ const bricolage = Bricolage_Grotesque({
   variable: '--font-bricolage',
   subsets: ['latin'],
   axes: ['opsz', 'wdth'],
+})
+
+/**
+ * La display del panel de inteligencia, en /demo/analitica.
+ *
+ * No es una eleccion de este portafolio: es la que usa el sistema real que
+ * ese panel reproduce, y cambiarla por la del portafolio seria justamente
+ * dejar de mostrar como es. Solo la componen esas paginas.
+ */
+const palanquin = Palanquin_Dark({
+  variable: '--font-palanquin',
+  subsets: ['latin'],
+  weight: '700',
 })
 
 const DESCRIPTION =
@@ -45,7 +58,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="es"
-      className={`${geist.variable} ${geistMono.variable} ${bricolage.variable} h-full antialiased`}
+      className={`${geist.variable} ${geistMono.variable} ${bricolage.variable} ${palanquin.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-bone-100 font-sans text-ink-900">
         {children}
