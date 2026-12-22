@@ -15,18 +15,23 @@ export interface Reading {
   note?: string
   /**
    * La tinta con la que se escribe la cifra. No es decoración: dice qué
-   * clase de hecho es. savia, lo que salió bien; ámbar, lo que el sistema
-   * frenó a propósito; añil, una medición; cinabrio, lo que exige mirar.
-   * Sin tinta, la cifra es solo contexto y va en crema.
+   * clase de hecho es. verde, lo que salió bien; ámbar, lo que el sistema
+   * frenó a propósito; azul, una medición; rojo, lo que exige mirar.
+   * Sin tinta, la cifra es solo contexto y va en el color del texto.
    */
-  tinta?: 'savia' | 'ambar' | 'anil' | 'signal'
+  tinta?: 'verde' | 'ambar' | 'azul' | 'rojo'
 }
 
-const TINTA: Record<NonNullable<Reading['tinta']>, string> = {
-  savia: 'text-savia',
-  ambar: 'text-ambar',
-  anil: 'text-anil',
-  signal: 'text-signal',
+/**
+ * Cada tinta en sus dos versiones, porque la misma lectura se muestra sobre
+ * el papel hueso y sobre las bandas de tinta, y un solo valor no contrasta
+ * en ambos. Los dos juegos están medidos en globals.css.
+ */
+const TINTA: Record<NonNullable<Reading['tinta']>, [claro: string, oscuro: string]> = {
+  verde: ['text-verde', 'text-verde-claro'],
+  ambar: ['text-ambar', 'text-ambar-claro'],
+  azul: ['text-azul', 'text-azul-claro'],
+  rojo: ['text-rojo', 'text-rojo-claro'],
 }
 
 /** Lee el tablero de Relay. Devuelve null si el sistema no responde. */
@@ -40,7 +45,7 @@ export async function readRelay(): Promise<Reading[] | null> {
     const { overview } = (await res.json()) as { overview: Overview }
     return [
       { label: 'eventos recibidos', value: String(overview.received) },
-      { label: 'entregados', value: String(overview.delivered), tinta: 'savia' },
+      { label: 'entregados', value: String(overview.delivered), tinta: 'verde' },
       {
         label: 'duplicados frenados',
         value: String(overview.dedup_saved),
@@ -51,12 +56,12 @@ export async function readRelay(): Promise<Reading[] | null> {
         label: 'en dead letter',
         value: String(overview.dead),
         note: overview.dead === 0 ? 'ninguno se perdió' : 'esperando reenvío',
-        tinta: overview.dead === 0 ? 'savia' : 'signal',
+        tinta: overview.dead === 0 ? 'verde' : 'rojo',
       },
       {
         label: 'p95 de entrega',
         value: overview.p95_duration_ms === null ? '—' : `${overview.p95_duration_ms} ms`,
-        tinta: 'anil',
+        tinta: 'azul',
       },
     ]
   } catch {
@@ -110,14 +115,14 @@ export async function readAgentConsole(): Promise<Reading[] | null> {
     }
     return [
       { label: 'ejecuciones', value: String(o.ejecuciones) },
-      { label: 'pasos registrados', value: String(o.pasos), tinta: 'anil' },
+      { label: 'pasos registrados', value: String(o.pasos), tinta: 'azul' },
       {
         label: 'acciones ejecutadas sin aprobación',
         value: String(o.mutaciones_sin_aprobacion),
         note: `${o.aprobadas} aprobadas · ${o.rechazadas} rechazadas`,
         // La cifra que importa es que sea cero. Si deja de serlo, la tinta
         // cambia sola: el color lo decide el dato, no yo al escribirlo.
-        tinta: o.mutaciones_sin_aprobacion === 0 ? 'savia' : 'signal',
+        tinta: o.mutaciones_sin_aprobacion === 0 ? 'verde' : 'rojo',
       },
       {
         label: 'costo acumulado',
@@ -136,32 +141,56 @@ export async function readAgentConsole(): Promise<Reading[] | null> {
  * sugieren que cada número es una sección; aquí son una sola medición
  * tomada en un momento.
  */
-export function LiveReading({ readings, source }: { readings: Reading[]; source: string }) {
+export function LiveReading({
+  readings,
+  source,
+  oscuro = false,
+}: {
+  readings: Reading[]
+  source: string
+  /** True cuando la lectura va sobre una banda de tinta. */
+  oscuro?: boolean
+}) {
+  const i = oscuro ? 1 : 0
   return (
     <figure className="mt-8">
-      <div className="rule" />
+      <div className={oscuro ? 'rule-oscuro' : 'rule'} />
       <dl className="grid grid-cols-2 gap-x-8 gap-y-7 py-6 sm:grid-cols-4">
         {readings.map((r) => (
           <div key={r.label}>
             <dd
-              className={`font-mono text-[1.75rem] leading-none tracking-tight ${
-                r.tinta ? TINTA[r.tinta] : 'text-cream-50'
+              className={`cifra font-mono text-[1.75rem] leading-none tracking-tight ${
+                r.tinta ? TINTA[r.tinta][i] : oscuro ? 'text-bone-50' : 'text-ink-900'
               }`}
             >
               {r.value}
             </dd>
-            <dt className="mt-2.5 text-[13px] leading-snug text-cream-400">
+            <dt
+              className={`mt-2.5 text-[13px] leading-snug ${
+                oscuro ? 'text-bone-300' : 'text-ink-700'
+              }`}
+            >
               {r.label}
-              {r.note ? <span className="block text-cream-600">{r.note}</span> : null}
+              {r.note ? (
+                <span className={`block ${oscuro ? 'text-bone-400' : 'text-ink-500'}`}>
+                  {r.note}
+                </span>
+              ) : null}
             </dt>
           </div>
         ))}
       </dl>
-      <div className="rule" />
-      <figcaption className="mt-2.5 flex items-center gap-2 font-mono text-[11px] text-cream-600">
+      <div className={oscuro ? 'rule-oscuro' : 'rule'} />
+      <figcaption
+        className={`mt-2.5 flex items-center gap-2 font-mono text-[11px] ${
+          oscuro ? 'text-bone-400' : 'text-ink-500'
+        }`}
+      >
         <span
           aria-hidden
-          className="inline-block h-1.5 w-1.5 rounded-full bg-signal shadow-[0_0_0_3px] shadow-signal/15"
+          className={`inline-block h-1.5 w-1.5 rounded-full shadow-[0_0_0_3px] ${
+            oscuro ? 'bg-verde-claro shadow-verde-claro/15' : 'bg-verde shadow-verde/15'
+          }`}
         />
         leído de {source} al cargar esta página
       </figcaption>

@@ -1,210 +1,206 @@
 @import 'tailwindcss';
 
 /* ---------------------------------------------------------------------------
-   Mundo visual: expediente técnico.
+   TALLER — el mundo visual de este sitio
 
-   Tinta cálida en vez de negro neutro y crema en vez de blanco puro: un
-   portafolio se lee de noche y en una oficina, y el par #0C0B0A / #E9E4DA
-   sostiene un contraste alto sin el zumbido del blanco puro sobre negro
-   absoluto.
+   Lo anterior era un expediente nocturno: fondo casi negro y una sola tinta.
+   Se veía serio y se veía igual a los otros cuarenta portafolios de
+   desarrollador que miramos, que son todos oscuros o todos blancos de
+   plantilla. Este es lo contrario: papel.
 
-   Un solo acento, cinabrio. Marca lo que está vivo —un dato leído ahora, un
-   enlace que lleva a algo que corre— y nada más. Un acento que aparece en
-   todas partes deja de señalar.
+   La referencia es una hoja técnica impresa — fondo hueso, tipografía negra
+   grande, filetes finos, y color usado como TINTA, no como decoración:
+   entra sólo donde hay un dato, y su color dice de qué clase de dato se
+   trata. Las bandas oscuras existen para separar los dos casos de estudio
+   del resto, igual que una página a sangre separa un capítulo.
 --------------------------------------------------------------------------- */
 
 @theme {
-  --color-ink-950: #0c0b0a;
-  --color-ink-900: #131211;
-  --color-ink-850: #1a1817;
-  --color-ink-800: #24211f;
-  --color-ink-700: #35312e;
+  /* --- El papel. Hueso, no blanco: el blanco puro sobre pantalla brilla y
+     cansa, y además no deja sitio para el blanco de las tarjetas. ------- */
+  --color-bone-50: #faf8f5;
+  --color-bone-100: #f2efe9;
+  --color-bone-200: #e9e5dd;
+  --color-bone-300: #dbd6cb;
+  --color-bone-400: #c6c0b3;
 
-  --color-cream-50: #e9e4da;
-  --color-cream-200: #c4bdb1;
-  --color-cream-400: #938b7e;
-  --color-cream-600: #8a8276;
+  /* --- La tinta. ------------------------------------------------------ */
+  --color-ink-900: #15171c;
+  --color-ink-800: #23262d;
+  --color-ink-700: #43474f;
+  --color-ink-500: #6b7079;
 
-  /* Las cuatro tintas.
+  /* --- Las cuatro tintas de dato. Cada una nombra qué clase de hecho es,
+     y significa lo mismo acá, en Relay y en Agent Console:
 
-     No son decoración ni un semáforo: cada una nombra un estado que los dos
-     sistemas de esta página producen de verdad, y se usa igual en el
-     portafolio, en Relay y en Agent Console. Un color que significa lo mismo
-     en los tres es lo que hace que se lean como un sistema y no como tres
-     proyectos sueltos.
+       azul   una medición, un número leído de algún lado
+       verde  salió bien, está sano
+       ámbar  frenado o esperando, a propósito
+       rojo   exige mirar
 
-     Están ensuciadas a propósito, como tinta de imprenta sobre papel: el
-     cian y el verde puros de pantalla delatan la paleta por defecto.
+     Cada par es el mismo color en dos versiones, porque el sitio tiene
+     fondo claro Y bandas oscuras, y un solo valor no sirve en ambos.
+     Contrastes medidos con el script de contraste (WCAG 2.1, AA pide 4.5):
 
-     Contraste medido sobre --color-ink-950 (#0c0b0a):
-     cinabrio 5.40 · savia 8.24 · ámbar 7.95 · añil 6.45. El añil nació en
-     #5b73c7 y se aclaró: 4.42 no alcanzaba para texto. */
-  --color-signal: #e8552f;
-  --color-savia: #8cb45c;
-  --color-ambar: #d49a3f;
-  --color-anil: #7b90de;
+       sobre hueso #f2efe9 → azul 6.91 · verde 6.09 · ámbar 5.16 · rojo 5.75
+       sobre tinta #15171c → azul 7.62 · verde 9.43 · ámbar 9.22 · rojo 6.99
 
-  --font-display: var(--font-fraunces), Georgia, serif;
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+     Ninguno baja de 5. Si se cambia un valor, se vuelve a correr el
+     script: el número de arriba es la razón por la que ese hex y no otro.
+  --------------------------------------------------------------------- */
+  --color-azul: #1d3bd6;
+  --color-azul-vivo: #2b4cf5;
+  --color-azul-claro: #8fa4ff;
+  --color-verde: #15663f;
+  --color-verde-claro: #6fcf97;
+  --color-ambar: #8a5a06;
+  --color-ambar-claro: #e3b25f;
+  --color-rojo: #b02a10;
+  --color-rojo-claro: #ff7a5c;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Bricolage Grotesque: una grotesca variable con ancho y óptico propios.
+     Se eligió por el titular gigante — a 7rem una Inter o una Helvetica no
+     tienen nada que mirar, y ésta sí, sin caer en una display de catálogo. */
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
 }
 
-@layer base {
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
   html {
-    scroll-behavior: smooth;
-    background: var(--color-ink-950);
-    /* Los numerales de los datos vivos tienen que dejar de bailar cuando
-       cambian: sin esto cada dígito mide distinto y la cifra se mueve. */
-    font-variant-numeric: tabular-nums;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
-
-  /* Las superficies que no dibujé también son del diseño. */
-  ::selection {
-    background: color-mix(in oklab, var(--color-signal) 32%, transparent);
-    color: var(--color-cream-50);
-  }
-
-  * {
-    caret-color: var(--color-signal);
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--color-signal);
-    outline-offset: 3px;
-    border-radius: 2px;
-  }
-
-  ::-webkit-scrollbar {
-    width: 11px;
-    height: 11px;
-  }
-  ::-webkit-scrollbar-track {
-    background: var(--color-ink-950);
-  }
-  ::-webkit-scrollbar-thumb {
-    background: var(--color-ink-800);
-    border: 3px solid var(--color-ink-950);
-    border-radius: 99px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-ink-700);
-  }
-
-  html {
-    scrollbar-color: var(--color-ink-800) var(--color-ink-950);
-  }
-
-  a {
-    text-underline-offset: 0.25em;
-    text-decoration-thickness: 1px;
-  }
-
-  /* Grano.
-
-     Sin esto la página es tinta plana sobre pantalla y se lee como un panel
-     de administración. Con esto la superficie tiene materia y el mundo
-     —expediente, papel— deja de ser una afirmación del CSS y se ve. Es una
-     sola textura SVG en base64: ningún archivo que pedir, y `fixed` hace que
-     el grano no viaje con el scroll, como el papel no viaja con la lectura.
-
-     `pointer-events: none` es obligatorio: cubre toda la ventana. */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    pointer-events: none;
-    opacity: 0.055;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    body::before {
-      /* El grano respira apenas: no es animación decorativa, es lo que impide
-         que la textura se lea como un patrón repetido y fijo. */
-      animation: grain 7s steps(6) infinite;
-    }
+    scroll-behavior: auto;
   }
 }
 
-@layer utilities {
-  /* El único momento autorizado: la página entra una vez, escalonada, desde
-     un estado ya legible. Nada reaparece al hacer scroll. */
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(14px);
-      filter: blur(5px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-      filter: blur(0);
-    }
-  }
+body {
+  background: var(--color-bone-100);
+  color: var(--color-ink-900);
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
 
+/* El grano del papel. Muy leve: a esta opacidad no se ve como efecto, se
+   nota como textura cuando el fondo es un plano grande y vacío. Fijo, para
+   que no viaje con el scroll y parezca pegado al vidrio en vez de al papel. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.4;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E");
+}
+
+/* --- Los dos registros tipográficos -------------------------------------
+   El titular usa los ejes variables de Bricolage: ancho estrecho y óptico
+   alto, que es lo que hace que un bloque grande se lea como un cartel y no
+   como un párrafo inflado. El subtítulo afloja los dos.
+------------------------------------------------------------------------- */
+.rotulo {
+  font-family: var(--font-display);
+  font-variation-settings:
+    'wdth' 85,
+    'opsz' 48;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+
+.rotulo-suave {
+  font-family: var(--font-display);
+  font-variation-settings:
+    'wdth' 100,
+    'opsz' 20;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
+/* Filete. El separador de este sitio: una línea de 1px, nunca una caja. */
+.rule {
+  height: 1px;
+  background: var(--color-bone-300);
+}
+
+.rule-oscuro {
+  height: 1px;
+  background: color-mix(in srgb, var(--color-bone-100) 22%, transparent);
+}
+
+/* Entrada: sólo para el primer bloque. Más abajo distrae y pelea con el
+   scroll del visitante. */
+.rise {
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
   .rise {
-    animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: none;
   }
+}
 
-  @keyframes grain {
-    0%, 100% { transform: translate(0, 0); }
-    20% { transform: translate(-3%, 2%); }
-    40% { transform: translate(2%, -3%); }
-    60% { transform: translate(-2%, -2%); }
-    80% { transform: translate(3%, 1%); }
-  }
+/* El retrato. Casi blanco y negro, para que la foto pertenezca al sitio en
+   vez de estar pegada encima. Al pasar el mouse vuelve a su color: la foto
+   es de una persona, y conviene que se note. */
+.retrato {
+  filter: grayscale(1) contrast(1.06);
+  transition: filter 0.5s ease;
+}
 
-  /* El rótulo: la voz display comprimida y pesada, como un titular impreso.
-     El eje `wdth` de la variable hace el trabajo que en otra familia exigiría
-     una segunda fuente condensada. */
-  .rotulo {
-    font-family: var(--font-display);
-    /* SOFT alto y WONK encendido: los remates se redondean y las letras
-       aceptan la torsión. Es lo que separa a esta familia de una serif
-       cualquiera, y el motivo de haberla elegido. */
-    font-variation-settings: 'SOFT' 60, 'WONK' 1, 'opsz' 144;
-    font-weight: 900;
-    letter-spacing: -0.028em;
-    line-height: 0.92;
-  }
+.grupo-retrato:hover .retrato {
+  filter: grayscale(0) contrast(1);
+}
 
-  /* El mismo titular sin comprimir, para los tamaños medios donde la
-     compresión se volvería ilegible en vez de enfática. */
-  .rotulo-suave {
-    font-family: var(--font-display);
-    /* A tamaño chico la torsión se vuelve ruido: WONK apagado y opsz bajo,
-       que es exactamente para lo que existe el eje óptico. */
-    font-variation-settings: 'SOFT' 30, 'WONK' 0, 'opsz' 20;
-    font-weight: 700;
-    letter-spacing: -0.012em;
-    line-height: 1.1;
-  }
+::selection {
+  background: var(--color-azul-vivo);
+  color: #fff;
+}
 
-  /* Filete tipográfico: una regla de 1px que se desvanece, en vez de la caja
-     que convierte cada bloque en una tarjeta. */
+:focus-visible {
+  outline: 2px solid var(--color-azul-vivo);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
 
-  /* Filete tipográfico: una regla de 1px que se desvanece, en vez de la caja
-     que convierte cada bloque en una tarjeta. */
-  .rule {
-    background-image: linear-gradient(
-      to right,
-      var(--color-ink-800),
-      color-mix(in oklab, var(--color-ink-800) 8%, transparent)
-    );
-    height: 1px;
-  }
+:root {
+  caret-color: var(--color-azul-vivo);
+}
+
+/* Cifras siempre del mismo ancho: una medición que baila al actualizarse
+   deja de parecer una medición. */
+.cifra {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bone-200);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-bone-400);
+  border: 3px solid var(--color-bone-200);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-500);
 }

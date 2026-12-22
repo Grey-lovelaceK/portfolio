@@ -16,9 +16,9 @@
  * así que la relación entre caja y letra nunca se rompe.
  */
 
-const CAJA = 'fill-[#17150f] stroke-[#35312e]'
-const ETIQUETA = 'fill-[#c4bdb1] text-[11px]'
-const TENUE = 'fill-[#8a8276] text-[9.5px]'
+const CAJA = 'fill-[var(--d-caja)] stroke-[var(--d-borde)]'
+const ETIQUETA = 'fill-[var(--d-texto)] text-[11px]'
+const TENUE = 'fill-[var(--d-tenue)] text-[9.5px]'
 
 function Flecha({ id, color }: { id: string; color: string }) {
   return (
@@ -36,10 +36,44 @@ function Flecha({ id, color }: { id: string; color: string }) {
   )
 }
 
-export function DiagramaRelay() {
+
+/**
+ * Los dos juegos de color del diagrama.
+ *
+ * El dibujo se publica sobre el papel hueso y sobre las bandas de tinta, así
+ * que no puede llevar colores fijos: se declaran como variables en el propio
+ * <svg> y cada trazo las usa. Los valores son los mismos de globals.css, con
+ * sus contrastes ya medidos.
+ */
+function paleta(oscuro: boolean): React.CSSProperties {
+  return oscuro
+    ? ({
+        '--d-caja': '#1b1e25',
+        '--d-borde': '#43474f',
+        '--d-texto': '#e9e5dd',
+        '--d-tenue': '#9aa0ab',
+        '--d-verde': '#6fcf97',
+        '--d-ambar': '#e3b25f',
+        '--d-rojo': '#ff7a5c',
+        '--d-azul': '#8fa4ff',
+      } as React.CSSProperties)
+    : ({
+        '--d-caja': '#faf8f5',
+        '--d-borde': '#dbd6cb',
+        '--d-texto': '#15171c',
+        '--d-tenue': '#6b7079',
+        '--d-verde': '#15663f',
+        '--d-ambar': '#8a5a06',
+        '--d-rojo': '#b02a10',
+        '--d-azul': '#1d3bd6',
+      } as React.CSSProperties)
+}
+
+export function DiagramaRelay({ oscuro = false }: { oscuro?: boolean }) {
   return (
     <figure className="mt-10">
       <svg
+        style={paleta(oscuro)}
         viewBox="0 0 640 250"
         role="img"
         aria-labelledby="relay-dia-t relay-dia-d"
@@ -54,10 +88,10 @@ export function DiagramaRelay() {
         </desc>
 
         <defs>
-          <Flecha id="f-cream" color="#8a8276" />
-          <Flecha id="f-savia" color="#8cb45c" />
-          <Flecha id="f-ambar" color="#d49a3f" />
-          <Flecha id="f-signal" color="#e8552f" />
+          <Flecha id="f-tenue" color="var(--d-tenue)" />
+          <Flecha id="f-verde" color="var(--d-verde)" />
+          <Flecha id="f-ambar" color="var(--d-ambar)" />
+          <Flecha id="f-rojo" color="var(--d-rojo)" />
         </defs>
 
         {/* entrada */}
@@ -73,10 +107,10 @@ export function DiagramaRelay() {
 
         <path
           d="M108 72 H150"
-          stroke="#8a8276"
+          stroke="var(--d-tenue)"
           strokeWidth="1.2"
           fill="none"
-          markerEnd="url(#f-cream)"
+          markerEnd="url(#f-tenue)"
         />
 
         {/* la restriccion */}
@@ -87,11 +121,11 @@ export function DiagramaRelay() {
             width="116"
             height="56"
             rx="5"
-            className="fill-[#17150f]"
-            stroke="#7b90de"
+            className="fill-[var(--d-caja)]"
+            stroke="var(--d-azul)"
             strokeWidth="1.2"
           />
-          <text x="210" y="64" textAnchor="middle" className="fill-[#7b90de] text-[11px]">
+          <text x="210" y="64" textAnchor="middle" className="fill-[var(--d-azul)] text-[11px]">
             UNIQUE
           </text>
           <text x="210" y="78" textAnchor="middle" className={TENUE}>
@@ -105,23 +139,23 @@ export function DiagramaRelay() {
         {/* duplicado rechazado */}
         <path
           d="M210 100 V140 H152"
-          stroke="#d49a3f"
+          stroke="var(--d-ambar)"
           strokeWidth="1.2"
           fill="none"
           strokeDasharray="3 3"
           markerEnd="url(#f-ambar)"
         />
-        <text x="214" y="135" className="fill-[#d49a3f] text-[9.5px]">
+        <text x="214" y="135" className="fill-[var(--d-ambar)] text-[9.5px]">
           ya existe → rechazado, no entra
         </text>
 
         {/* a la cola */}
         <path
           d="M268 72 H312"
-          stroke="#8a8276"
+          stroke="var(--d-tenue)"
           strokeWidth="1.2"
           fill="none"
-          markerEnd="url(#f-cream)"
+          markerEnd="url(#f-tenue)"
         />
 
         <g>
@@ -136,10 +170,10 @@ export function DiagramaRelay() {
 
         <path
           d="M418 72 H462"
-          stroke="#8a8276"
+          stroke="var(--d-tenue)"
           strokeWidth="1.2"
           fill="none"
-          markerEnd="url(#f-cream)"
+          markerEnd="url(#f-tenue)"
         />
 
         <g>
@@ -155,34 +189,34 @@ export function DiagramaRelay() {
         {/* entregado */}
         <path
           d="M568 72 H612"
-          stroke="#8cb45c"
+          stroke="var(--d-verde)"
           strokeWidth="1.4"
           fill="none"
-          markerEnd="url(#f-savia)"
+          markerEnd="url(#f-verde)"
         />
-        <text x="612" y="60" textAnchor="end" className="fill-[#8cb45c] text-[10px]">
+        <text x="612" y="60" textAnchor="end" className="fill-[var(--d-verde)] text-[10px]">
           2xx · entregado
         </text>
 
         {/* reintento */}
         <path
           d="M516 92 V128 H366 V92"
-          stroke="#d49a3f"
+          stroke="var(--d-ambar)"
           strokeWidth="1.2"
           fill="none"
           markerEnd="url(#f-ambar)"
         />
-        <text x="441" y="124" textAnchor="middle" className="fill-[#d49a3f] text-[9.5px]">
+        <text x="441" y="124" textAnchor="middle" className="fill-[var(--d-ambar)] text-[9.5px]">
           falla → vuelve con espera que se duplica (1s, 2s, 4s…)
         </text>
 
         {/* dead letter */}
         <path
           d="M516 92 V176 H464"
-          stroke="#e8552f"
+          stroke="var(--d-rojo)"
           strokeWidth="1.2"
           fill="none"
-          markerEnd="url(#f-signal)"
+          markerEnd="url(#f-rojo)"
         />
         <g>
           <rect
@@ -191,25 +225,25 @@ export function DiagramaRelay() {
             width="114"
             height="40"
             rx="5"
-            className="fill-[#17150f]"
-            stroke="#e8552f"
+            className="fill-[var(--d-caja)]"
+            stroke="var(--d-rojo)"
             strokeWidth="1.2"
           />
-          <text x="405" y="174" textAnchor="middle" className="fill-[#e8552f] text-[11px]">
+          <text x="405" y="174" textAnchor="middle" className="fill-[var(--d-rojo)] text-[11px]">
             dead letter
           </text>
           <text x="405" y="187" textAnchor="middle" className={TENUE}>
             esperando reenvío
           </text>
         </g>
-        <text x="522" y="150" className="fill-[#e8552f] text-[9.5px]">
+        <text x="522" y="150" className="fill-[var(--d-rojo)] text-[9.5px]">
           agotó los intentos
         </text>
 
         {/* recuperacion */}
         <path
           d="M366 92 V222 H612"
-          stroke="#8a8276"
+          stroke="var(--d-tenue)"
           strokeWidth="1"
           fill="none"
           strokeDasharray="2 4"
@@ -222,10 +256,11 @@ export function DiagramaRelay() {
   )
 }
 
-export function DiagramaAgente() {
+export function DiagramaAgente({ oscuro = false }: { oscuro?: boolean }) {
   return (
     <figure className="mt-10">
       <svg
+        style={paleta(oscuro)}
         viewBox="0 0 640 250"
         role="img"
         aria-labelledby="ag-dia-t ag-dia-d"
@@ -240,10 +275,10 @@ export function DiagramaAgente() {
         </desc>
 
         <defs>
-          <Flecha id="g-cream" color="#8a8276" />
-          <Flecha id="g-savia" color="#8cb45c" />
-          <Flecha id="g-signal" color="#e8552f" />
-          <Flecha id="g-anil" color="#7b90de" />
+          <Flecha id="g-tenue" color="var(--d-tenue)" />
+          <Flecha id="g-verde" color="var(--d-verde)" />
+          <Flecha id="g-rojo" color="var(--d-rojo)" />
+          <Flecha id="g-azul" color="var(--d-azul)" />
         </defs>
 
         <g>
@@ -258,10 +293,10 @@ export function DiagramaAgente() {
 
         <path
           d="M104 121 H146"
-          stroke="#8a8276"
+          stroke="var(--d-tenue)"
           strokeWidth="1.2"
           fill="none"
-          markerEnd="url(#f-cream)"
+          markerEnd="url(#g-tenue)"
         />
 
         {/* la bifurcacion */}
@@ -272,11 +307,11 @@ export function DiagramaAgente() {
             width="118"
             height="54"
             rx="5"
-            className="fill-[#17150f]"
-            stroke="#7b90de"
+            className="fill-[var(--d-caja)]"
+            stroke="var(--d-azul)"
             strokeWidth="1.2"
           />
-          <text x="207" y="115" textAnchor="middle" className="fill-[#7b90de] text-[11px]">
+          <text x="207" y="115" textAnchor="middle" className="fill-[var(--d-azul)] text-[11px]">
             tool.mutates
           </text>
           <text x="207" y="130" textAnchor="middle" className={TENUE}>
@@ -290,12 +325,12 @@ export function DiagramaAgente() {
         {/* solo lectura */}
         <path
           d="M266 108 H330"
-          stroke="#8cb45c"
+          stroke="var(--d-verde)"
           strokeWidth="1.3"
           fill="none"
-          markerEnd="url(#g-savia)"
+          markerEnd="url(#g-verde)"
         />
-        <text x="298" y="100" textAnchor="middle" className="fill-[#8cb45c] text-[9.5px]">
+        <text x="298" y="100" textAnchor="middle" className="fill-[var(--d-verde)] text-[9.5px]">
           false
         </text>
         <g>
@@ -305,11 +340,11 @@ export function DiagramaAgente() {
             width="118"
             height="40"
             rx="5"
-            className="fill-[#17150f]"
-            stroke="#8cb45c"
+            className="fill-[var(--d-caja)]"
+            stroke="var(--d-verde)"
             strokeWidth="1.1"
           />
-          <text x="391" y="105" textAnchor="middle" className="fill-[#8cb45c] text-[11px]">
+          <text x="391" y="105" textAnchor="middle" className="fill-[var(--d-verde)] text-[11px]">
             se ejecuta
           </text>
           <text x="391" y="118" textAnchor="middle" className={TENUE}>
@@ -320,12 +355,12 @@ export function DiagramaAgente() {
         {/* muta */}
         <path
           d="M266 136 H330"
-          stroke="#e8552f"
+          stroke="var(--d-rojo)"
           strokeWidth="1.3"
           fill="none"
-          markerEnd="url(#g-signal)"
+          markerEnd="url(#g-rojo)"
         />
-        <text x="298" y="152" textAnchor="middle" className="fill-[#e8552f] text-[9.5px]">
+        <text x="298" y="152" textAnchor="middle" className="fill-[var(--d-rojo)] text-[9.5px]">
           true
         </text>
         <g>
@@ -335,11 +370,11 @@ export function DiagramaAgente() {
             width="118"
             height="46"
             rx="5"
-            className="fill-[#17150f]"
-            stroke="#e8552f"
+            className="fill-[var(--d-caja)]"
+            stroke="var(--d-rojo)"
             strokeWidth="1.3"
           />
-          <text x="391" y="170" textAnchor="middle" className="fill-[#e8552f] text-[11px]">
+          <text x="391" y="170" textAnchor="middle" className="fill-[var(--d-rojo)] text-[11px]">
             la ejecución se detiene
           </text>
           <text x="391" y="184" textAnchor="middle" className={TENUE}>
@@ -349,10 +384,10 @@ export function DiagramaAgente() {
 
         <path
           d="M450 175 H500"
-          stroke="#8a8276"
+          stroke="var(--d-tenue)"
           strokeWidth="1.2"
           fill="none"
-          markerEnd="url(#g-cream)"
+          markerEnd="url(#g-tenue)"
         />
         <g>
           <rect x="502" y="155" width="110" height="40" rx="5" className={CAJA} strokeWidth="1" />
@@ -367,10 +402,10 @@ export function DiagramaAgente() {
         {/* vuelta al modelo */}
         <path
           d="M391 88 V58 H54 V100"
-          stroke="#8a8276"
+          stroke="var(--d-tenue)"
           strokeWidth="1.2"
           fill="none"
-          markerEnd="url(#g-cream)"
+          markerEnd="url(#g-tenue)"
         />
         <text x="222" y="52" textAnchor="middle" className={TENUE}>
           el resultado vuelve al modelo y la traza guarda argumentos, tokens y duración
@@ -378,7 +413,7 @@ export function DiagramaAgente() {
 
         <path
           d="M557 195 V228 H54 V142"
-          stroke="#8a8276"
+          stroke="var(--d-tenue)"
           strokeWidth="1"
           fill="none"
           strokeDasharray="2 4"
@@ -391,7 +426,7 @@ export function DiagramaAgente() {
   )
 }
 
-export const DIAGRAMAS: Record<string, () => React.JSX.Element> = {
+export const DIAGRAMAS: Record<string, (p: { oscuro?: boolean }) => React.JSX.Element> = {
   relay: DiagramaRelay,
   'agent-console': DiagramaAgente,
 }

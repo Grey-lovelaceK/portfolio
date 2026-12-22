@@ -48,12 +48,19 @@ const MAPA: Record<string, string> = {
   'GitHub Copilot': 'siGithubcopilot',
 }
 
-/** Marcas cuyo color oficial es negro: ilegible sobre tinta, se aclara. */
-const SOBRE_OSCURO: Record<string, string> = {
-  siNextdotjs: '#ffffff',
-  siVercel: '#ffffff',
-  siFastify: '#ffffff',
-  siFlask: '#ffffff',
+/**
+ * Marcas cuyo color oficial es blanco o casi: invisibles sobre el papel
+ * hueso, así que se oscurecen hasta la tinta del sitio. Antes esta tabla
+ * hacía lo contrario —aclaraba las negras sobre fondo oscuro—; al pasar la
+ * página a papel el problema se dio vuelta.
+ */
+const SOBRE_CLARO: Record<string, string> = {
+  siNextdotjs: '#15171c',
+  siVercel: '#15171c',
+  siFastify: '#15171c',
+  siFlask: '#15171c',
+  siExpress: '#15171c',
+  siSqlite: '#1f3b57',
 }
 
 export function logoDe(nombre: string): Icono | null {
@@ -61,7 +68,7 @@ export function logoDe(nombre: string): Icono | null {
   if (!clave) return null
   const icono = (si as unknown as Record<string, { path: string; hex: string } | undefined>)[clave]
   if (!icono) return null
-  return { path: icono.path, hex: SOBRE_OSCURO[clave] ?? `#${icono.hex}` }
+  return { path: icono.path, hex: SOBRE_CLARO[clave] ?? `#${icono.hex}` }
 }
 
 export function TechLogo({ nombre }: { nombre: string }) {
@@ -74,7 +81,7 @@ export function TechLogo({ nombre }: { nombre: string }) {
           <svg
             viewBox="0 0 24 24"
             aria-hidden
-            className="h-7 w-7 fill-cream-400 transition-[fill,transform] duration-300 ease-out group-hover:scale-110 group-hover:fill-[var(--marca)]"
+            className="h-7 w-7 fill-ink-500 transition-[fill,transform] duration-300 ease-out group-hover:scale-110 group-hover:fill-[var(--marca)]"
             style={{ ['--marca' as string]: icono.hex }}
           >
             <path d={icono.path} />
@@ -84,13 +91,13 @@ export function TechLogo({ nombre }: { nombre: string }) {
              fila no se desarme donde falta una marca. */
           <span
             aria-hidden
-            className="flex h-7 w-7 items-center justify-center rounded-sm border border-ink-700 font-mono text-[11px] text-cream-600 transition-colors duration-300 group-hover:border-cream-600 group-hover:text-cream-200"
+            className="flex h-7 w-7 items-center justify-center rounded-sm border border-bone-400 font-mono text-[11px] text-ink-500 transition-colors duration-300 group-hover:border-azul group-hover:text-azul"
           >
             {nombre.slice(0, 2).toLowerCase()}
           </span>
         )}
       </span>
-      <span className="text-[11px] leading-tight text-cream-600 transition-colors duration-300 group-hover:text-cream-200">
+      <span className="text-[11px] leading-tight text-ink-500 transition-colors duration-300 group-hover:text-ink-900">
         {nombre}
       </span>
     </li>

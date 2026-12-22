@@ -1,28 +1,28 @@
 import type { Metadata } from 'next'
-import { Fraunces, Geist, Geist_Mono } from 'next/font/google'
+import { Bricolage_Grotesque, Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
 
-const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
+const geist = Geist({ variable: '--font-geist', subsets: ['latin'] })
 const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] })
 
 /**
  * La voz de display.
  *
- * Fraunces, variable, con sus dos ejes raros: `SOFT` redondea los remates y
- * `WONK` deja que ciertas letras se tuerzan como lo hacían los tipos de plomo
- * mal entintados. Esos ejes son la razón de elegirla: dan una letra impresa y
- * con mano, no la grotesca neutra que lleva cualquier portafolio. Contra el
- * grano y la tinta cálida la página se lee como papel, que es el mundo que ya
- * estaba declarado y que ninguna sans iba a sostener.
+ * Bricolage Grotesque, variable, con los ejes de ancho y tamaño óptico
+ * abiertos. Importa que sean variables: el titular de apertura se compone a
+ * ancho 85 y óptico 48 —estrecho y de cartel—, y los subtítulos vuelven a 100
+ * y 20 para leerse como texto. Con una fuente estática eso serían dos
+ * archivos y dos nombres; acá es el mismo tipo moviéndose, que es lo que hace
+ * que la página se vea compuesta y no ensamblada.
  */
-const fraunces = Fraunces({
-  variable: '--font-fraunces',
+const bricolage = Bricolage_Grotesque({
+  variable: '--font-bricolage',
   subsets: ['latin'],
-  axes: ['SOFT', 'WONK', 'opsz'],
+  axes: ['opsz', 'wdth'],
 })
 
 const DESCRIPTION =
-  'Desarrollador full-stack en Santiago de Chile. Sostengo en producción los sistemas de un grupo de retail y distribución: ERP, e-commerce y analítica integrados. PHP/Laravel, Python, TypeScript, Next.js, PostgreSQL.'
+  'Desarrollador full-stack en Santiago de Chile. Sostengo en producción los sistemas de un grupo de retail y distribución: seis tiendas, el ERP que las abastece y la analítica que las mide. PHP/Laravel, Python, TypeScript, Next.js, PostgreSQL.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://portfolio-chi-lyart-84.vercel.app'),
@@ -45,9 +45,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${geist.variable} ${geistMono.variable} ${bricolage.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-ink-950 font-sans text-cream-200">
+      <body className="flex min-h-full flex-col bg-bone-100 font-sans text-ink-900">
         {children}
       </body>
     </html>
