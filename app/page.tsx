@@ -3,6 +3,8 @@ import { LiveReading, readRelay, readAgentConsole, combine } from '@/components/
 import { ArrowUpRight } from '@/components/icons'
 import { TechLogo } from '@/components/tech-logos'
 import { DIAGRAMAS } from '@/components/diagrams'
+import { SITIOS } from '@/lib/sites'
+import Image from 'next/image'
 
 // Las cifras en vivo se revalidan cada 5 minutos: frescas, sin golpear las
 // APIs de los proyectos en cada visita.
@@ -73,7 +75,7 @@ export default async function Home() {
             </h1>
             <p className="mt-2 text-cream-400">
               Desarrollador full-stack · Santiago, Chile ·{' '}
-              <span className="text-signal">disponible</span>
+              <span className="text-savia">disponible</span>
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5">
@@ -151,7 +153,7 @@ export default async function Home() {
                     <ol className="mt-5 space-y-7">
                       {c.decisions.map((d, i) => (
                         <li key={d.title} className="grid grid-cols-[2ch_1fr] gap-x-5">
-                          <span className="pt-[5px] font-mono text-xs text-signal">
+                          <span className="pt-[5px] font-mono text-xs text-anil">
                             {i + 1}
                           </span>
                           <div>
@@ -173,7 +175,7 @@ export default async function Home() {
                           key={m}
                           className="text-pretty leading-relaxed text-cream-200 [text-indent:-1.15rem] [padding-left:1.15rem]"
                         >
-                          <span aria-hidden className="pr-[0.5rem] font-mono text-signal">
+                          <span aria-hidden className="pr-[0.5rem] font-mono text-savia">
                             ·
                           </span>
                           {m}
@@ -188,11 +190,58 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* =============================================== de cara al cliente */}
+      <section className="mt-32 sm:mt-44">
+        <div className="rule" />
+        <h2 className="rotulo pt-8 text-[clamp(2.5rem,5.5vw,3.75rem)] text-cream-50">
+          De cara al cliente
+        </h2>
+        <p className="mt-6 max-w-[62ch] text-pretty text-lg leading-relaxed text-cream-200">
+          Seis tiendas en producción de un grupo de retail y distribución. No son maquetas: las
+          imágenes se toman del sitio vivo.{' '}
+          <span className="text-cream-400">
+            Los paneles internos con los que trabajo todos los días —pedidos, ventas, clientes— no
+            están acá, y no por estética: tienen datos de personas y de negocio que no me
+            corresponde publicar.
+          </span>
+        </p>
+
+        <ul className="mt-12 grid gap-x-10 gap-y-14 sm:grid-cols-2">
+          {SITIOS.map((s) => (
+            <li key={s.dominio}>
+              <a
+                href={s.url}
+                className="group block focus-visible:outline-none"
+                rel="noreferrer noopener"
+              >
+                <div className="overflow-hidden rounded-sm border border-ink-800 bg-ink-900 transition-colors duration-300 group-hover:border-cream-600">
+                  <Image
+                    src={s.imagen}
+                    alt={`Portada de ${s.dominio}`}
+                    width={1440}
+                    height={900}
+                    sizes="(min-width: 640px) 42vw, 90vw"
+                    className="h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                  />
+                </div>
+                <h3 className="rotulo-suave mt-5 text-xl text-cream-50">{s.nombre}</h3>
+                <p className="mt-1 flex items-center gap-1 font-mono text-[11px] text-anil">
+                  {s.dominio}
+                  <ArrowUpRight className="h-2.5 w-2.5 transition-transform duration-200 group-hover:-translate-y-px group-hover:translate-x-px" />
+                </p>
+              </a>
+              <p className="mt-3 text-pretty leading-relaxed text-cream-200">{s.rol}</p>
+              <p className="mt-2 text-pretty leading-relaxed text-cream-400">{s.trabajo}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {/* ================================================== otros proyectos */}
       <section className="mt-32 sm:mt-44">
         <div className="rule" />
         <h2 className="rotulo pt-8 text-[clamp(2.5rem,5.5vw,3.75rem)] text-cream-50">
-          Antes
+          Lo demás que construí
         </h2>
 
         <ul className="mt-10">
@@ -306,7 +355,7 @@ function Quiet({ href, children }: { href: string; children: React.ReactNode }) 
   return (
     <a
       href={href}
-      className="group inline-flex items-center gap-1 text-cream-400 underline decoration-ink-700 transition-colors duration-200 hover:text-signal hover:decoration-signal/50"
+      className="group inline-flex items-center gap-1 text-cream-400 underline decoration-ink-700 transition-colors duration-200 hover:text-anil hover:decoration-anil/50"
     >
       {children}
       <ArrowUpRight className="h-3 w-3 transition-transform duration-200 group-hover:-translate-y-px group-hover:translate-x-px" />

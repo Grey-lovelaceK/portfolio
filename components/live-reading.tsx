@@ -13,6 +13,20 @@ export interface Reading {
   label: string
   value: string
   note?: string
+  /**
+   * La tinta con la que se escribe la cifra. No es decoración: dice qué
+   * clase de hecho es. savia, lo que salió bien; ámbar, lo que el sistema
+   * frenó a propósito; añil, una medición; cinabrio, lo que exige mirar.
+   * Sin tinta, la cifra es solo contexto y va en crema.
+   */
+  tinta?: 'savia' | 'ambar' | 'anil' | 'signal'
+}
+
+const TINTA: Record<NonNullable<Reading['tinta']>, string> = {
+  savia: 'text-savia',
+  ambar: 'text-ambar',
+  anil: 'text-anil',
+  signal: 'text-signal',
 }
 
 /** Lee el tablero de Relay. Devuelve null si el sistema no responde. */
@@ -26,15 +40,23 @@ export async function readRelay(): Promise<Reading[] | null> {
     const { overview } = (await res.json()) as { overview: Overview }
     return [
       { label: 'eventos recibidos', value: String(overview.received) },
-      { label: 'entregados', value: String(overview.delivered) },
+      { label: 'entregados', value: String(overview.delivered), tinta: 'savia' },
       {
         label: 'duplicados frenados',
         value: String(overview.dedup_saved),
         note: 'en la puerta de entrada',
+        tinta: 'ambar',
+      },
+      {
+        label: 'en dead letter',
+        value: String(overview.dead),
+        note: overview.dead === 0 ? 'ninguno se perdió' : 'esperando reenvío',
+        tinta: overview.dead === 0 ? 'savia' : 'signal',
       },
       {
         label: 'p95 de entrega',
         value: overview.p95_duration_ms === null ? '—' : `${overview.p95_duration_ms} ms`,
+        tinta: 'anil',
       },
     ]
   } catch {
@@ -88,15 +110,19 @@ export async function readAgentConsole(): Promise<Reading[] | null> {
     }
     return [
       { label: 'ejecuciones', value: String(o.ejecuciones) },
-      { label: 'pasos registrados', value: String(o.pasos) },
+      { label: 'pasos registrados', value: String(o.pasos), tinta: 'anil' },
       {
         label: 'acciones ejecutadas sin aprobación',
         value: String(o.mutaciones_sin_aprobacion),
         note: `${o.aprobadas} aprobadas · ${o.rechazadas} rechazadas`,
+        // La cifra que importa es que sea cero. Si deja de serlo, la tinta
+        // cambia sola: el color lo decide el dato, no yo al escribirlo.
+        tinta: o.mutaciones_sin_aprobacion === 0 ? 'savia' : 'signal',
       },
       {
         label: 'costo acumulado',
         value: o.costo_usd > 0 ? `US$ ${o.costo_usd.toFixed(4)}` : 'US$ 0',
+        tinta: 'ambar',
       },
     ]
   } catch {
@@ -117,7 +143,11 @@ export function LiveReading({ readings, source }: { readings: Reading[]; source:
       <dl className="grid grid-cols-2 gap-x-8 gap-y-7 py-6 sm:grid-cols-4">
         {readings.map((r) => (
           <div key={r.label}>
-            <dd className="font-mono text-[1.75rem] leading-none tracking-tight text-cream-50">
+            <dd
+              className={`font-mono text-[1.75rem] leading-none tracking-tight ${
+                r.tinta ? TINTA[r.tinta] : 'text-cream-50'
+              }`}
+            >
               {r.value}
             </dd>
             <dt className="mt-2.5 text-[13px] leading-snug text-cream-400">
