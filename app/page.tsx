@@ -113,7 +113,8 @@ export default async function Home() {
           >
             Desarrollador full-stack. Seis tiendas en producción, el ERP que las abastece y la
             analítica que las mide: el punto donde todo eso tiene que hablarse sin romperse, con
-            plata de verdad pasando por el medio.
+            plata de verdad pasando por el medio. Lo construyo con agentes de IA, sobre un arnés
+            que escribí para que no rompan nada.
           </p>
 
           <div
@@ -178,6 +179,50 @@ export default async function Home() {
               <div className="rule" />
             </div>
           )}
+        </section>
+
+        {/* ================================================ el arnés de agentes
+            Va acá, antes de los casos, porque es el cómo de todo lo que sigue.
+            Y va con los nombres de los chequeos, no con la palabra "IA" suelta:
+            "trabajo con agentes" lo dice cualquiera: lo que no dice cualquiera
+            es qué pasa cuando el agente se equivoca. */}
+        <section className={`${CAJA} mt-20 sm:mt-28`}>
+          <h2 className="rotulo text-[clamp(2rem,4.5vw,3rem)]">
+            Trabajo con agentes de IA.
+            <br />
+            El arnés que los frena lo escribí yo.
+          </h2>
+          <p className="mt-6 max-w-[62ch] text-pretty text-lg leading-relaxed text-ink-700">
+            Todo lo de esta página se construyó con Claude Code, Cursor y Copilot en el flujo
+            diario. Eso solo no es una habilidad: lo que decide si sirve o arruina un sistema en
+            producción es qué lo detiene cuando se equivoca. Esa parte es código mío, no una
+            instrucción en el prompt.
+          </p>
+          <div className="mt-9">
+            <div className="rule" />
+            <dl className="grid gap-x-8 gap-y-7 py-8 sm:grid-cols-3">
+              {[
+                {
+                  t: 'Lectura por defecto',
+                  d: 'Toda mutación de base de datos, tienda o servidor exige aprobación explícita y pasa antes por un dry-run. El agente propone; la ejecución es una decisión humana.',
+                },
+                {
+                  t: '13 chequeos que bloquean',
+                  d: 'Un verificador propio audita el contexto del proyecto en cada cierre: topes, punteros rotos, hechos sin verificar que alimentan una mutación. Si falla, no entra.',
+                },
+                {
+                  t: 'Dos ventanas no se pisan',
+                  d: 'Control de escritura concurrente entre sesiones y un hook de pre-commit que aborta el commit que borra archivos o toca de más. Nació de medir un commit que se llevó 52.',
+                },
+              ].map((x) => (
+                <div key={x.t}>
+                  <dt className="rotulo-suave text-lg">{x.t}</dt>
+                  <dd className="mt-2 text-pretty leading-relaxed text-ink-700">{x.d}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="rule" />
+          </div>
         </section>
 
         {/* =============================================== casos de estudio
