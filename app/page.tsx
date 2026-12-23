@@ -143,10 +143,11 @@ export default async function Home() {
               tinta="text-azul"
             />
             <Cifra valor="2" rotulo="sistemas propios corriendo" tinta="text-azul" />
-            {/* 3 y no 6: la fecha sale del CV (2023 → hoy). Un número de
-                años inflado es justo la clase de cifra que el resto de esta
-                página existe para no tener. */}
-            <Cifra valor="3" rotulo="años sosteniendo producción" />
+            {/* 2 y no 4: la fecha sale del CV, y cuenta desde que el cargo es de
+                desarrollo (ene 2025 → hoy), no desde el ingreso a la empresa
+                (ene 2023, operaciones). Un número de años inflado es justo la
+                clase de cifra que el resto de esta página existe para no tener. */}
+            <Cifra valor="2" rotulo="años sosteniendo producción" />
           </dl>
           <div className="rule" />
           <p className="pt-3 font-mono text-[11px] text-ink-500">
